@@ -38,7 +38,7 @@ readAttr();
 <header class="hd"><a class="logo" href="/" aria-label="Georgia SEO Company home"><img src="/assets/img/logo.svg" alt="Georgia SEO Company" width="160" height="160"></a><button class="navtoggle" type="button" aria-expanded="false" aria-controls="sitenav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button><nav id="sitenav"><a href="/seo-services/">Services</a><a href="/industries/">Industries</a><a href="/locations/">Locations</a><a href="/pricing/">Pricing</a><a href="/google-business-profile/">Profile Help</a><a href="/story/">Story</a><a href="/about/">About</a><a href="/results/">Results</a><a href="/contact/">Contact</a></nav><a class="tel" href="tel:+17629997265">(762) 999-RANK</a></header>
 <main id="main">
 
-<section class="hero"><h1>Georgia SEO Company Privacy Policy</h1><p class="lead">What we collect when you visit this site or send us a request, what we do with it, who handles it for us, and how to ask us to change or delete it.</p><a class="cta" href="/contact/">Get a free visibility audit</a><img class="mascot-hero" src="/assets/img/mascot/pose-checklist.webp" alt="" aria-hidden="true" width="340" height="340"></section>
+<section class="hero"><h1>Georgia SEO Company Privacy Policy</h1><p class="lead">What we collect when you visit this site or send us a request, what we do with it, who handles it for us, and how to ask us to change or delete it.</p><a class="cta" href="/contact/">Get a free visibility audit</a><img class="mascot-hero" src="/assets/img/mascot/pose-checklist.webp" alt="" aria-hidden="true" width="254" height="340"></section>
 <section><h2>Who We Are</h2><p>This policy covers www.georgiaseocompany.com, the website of Georgia SEO Company. It took effect on October 24, 2026.</p>
 <p>Georgia SEO Company, 246 N 5th Ave SW, Rome, GA 30165 · <a href="mailto:eric@georgiaseocompany.com">eric@georgiaseocompany.com</a> · <a class="tel" href="tel:+17629997265">(762) 999-7265</a></p>
 <p>Questions about anything on this page go to that address or that number, and Eric Kirby answers them.</p></section>
@@ -46,7 +46,7 @@ readAttr();
 <p>If you ask for a free audit through a form in one of our Facebook or Instagram ads, Meta passes us what you enter there: your name, phone number, email address, business name, website, town, the kind of work you do, and whether you own or manage the business. We use it the same way as a request sent from this website.</p>
 <p>If you book a call through the calendar on our website, it asks for your name, phone number and email address, and you can add a note for us. GoHighLevel, our CRM, runs that calendar, and what you enter there is kept and used the same way as a request sent through the form.</p>
 <p>If you call or email instead, what you tell us there is kept and used the same way.</p>
-<img class="flyby" src="/assets/img/mascot/pose-hero-landing.webp" alt="" aria-hidden="true" loading="lazy" width="260" height="260"></section>
+<img class="flyby" src="/assets/img/mascot/pose-hero-landing.webp" alt="" aria-hidden="true" loading="lazy" width="283" height="260"></section>
 <section><h2>What Gets Collected Automatically</h2><p>Some details about a visit get recorded without you typing anything in:</p>
 <ul>
 <li><strong>Pages viewed.</strong> Which pages you open, and in what order.</li>
@@ -93,13 +93,6 @@ readAttr();
 </div>
 <script>
 (function () {
-  // NO phone-click listener here. One already lives in the GA4 config block below, firing
-  // the phone_click event, an established key event in the property with history behind it.
-  // A second listener was added here on 2026-08-21 under the name phone_call_click and
-  // removed the same day: it would have fired on the same clicks, split one metric across
-  // two event names, and diluted the key event that already worked. The useful part of it,
-  // recording WHICH of the three tel: links was tapped, was merged into the existing call
-  // instead. Do not add a second listener; extend the one in the config block.
   var h = document.querySelector('header.hd');
   var b = h && h.querySelector('.navtoggle');
   var nav = h && h.querySelector('nav');
@@ -110,8 +103,6 @@ readAttr();
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   b.addEventListener('click', function () { set(!h.classList.contains('nav-open')); });
-  // Close on the way out. Same-origin navigations can keep the old DOM painted for a beat,
-  // and an open menu sitting over the incoming page reads as a rendering bug.
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();

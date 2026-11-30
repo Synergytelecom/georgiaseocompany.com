@@ -38,7 +38,7 @@ readAttr();
 <header class="hd"><a class="logo" href="/" aria-label="Georgia SEO Company home"><img src="/assets/img/logo.svg" alt="Georgia SEO Company" width="160" height="160"></a><button class="navtoggle" type="button" aria-expanded="false" aria-controls="sitenav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button><nav id="sitenav"><a href="/seo-services/">Services</a><a href="/industries/">Industries</a><a href="/locations/">Locations</a><a href="/pricing/">Pricing</a><a href="/google-business-profile/">Profile Help</a><a href="/story/">Story</a><a href="/about/">About</a><a href="/results/">Results</a><a href="/contact/">Contact</a></nav><a class="tel" href="tel:+17629997265">(762) 999-RANK</a></header>
 <main id="main">
 
-<section class="hero"><h1>Pick a Time That Works for You</h1><p class="lead">Each open time below is for a 30-minute call with us. Bring your questions, and your audit if we sent you one.</p><img class="mascot-hero" src="/assets/img/mascot/pose-handshake.webp" alt="" aria-hidden="true" width="340" height="340"></section>
+<section class="hero"><h1>Pick a Time That Works for You</h1><p class="lead">Each open time below is for a 30-minute call with us. Bring your questions, and your audit if we sent you one.</p><img class="mascot-hero" src="/assets/img/mascot/pose-handshake.webp" alt="" aria-hidden="true" width="284" height="340"></section>
 <section class="callcal"><div class="callcal-frame"><iframe src="https://api.leadconnectorhq.com/widget/bookings/georgia-seo-company-audit-review" id="lIOWRhNVtIIri6h3nbiw_call" title="Booking calendar: pick a time for a 30-minute call with Georgia SEO Company"></iframe></div>
 <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 <p class="callcal-alt">Calendar not showing? <a href="https://api.leadconnectorhq.com/widget/bookings/georgia-seo-company-audit-review" target="_blank" rel="noopener">Open it in a new tab</a>.</p></section>
@@ -54,13 +54,6 @@ readAttr();
 </div>
 <script>
 (function () {
-  // NO phone-click listener here. One already lives in the GA4 config block below, firing
-  // the phone_click event, an established key event in the property with history behind it.
-  // A second listener was added here on 2026-08-21 under the name phone_call_click and
-  // removed the same day: it would have fired on the same clicks, split one metric across
-  // two event names, and diluted the key event that already worked. The useful part of it,
-  // recording WHICH of the three tel: links was tapped, was merged into the existing call
-  // instead. Do not add a second listener; extend the one in the config block.
   var h = document.querySelector('header.hd');
   var b = h && h.querySelector('.navtoggle');
   var nav = h && h.querySelector('nav');
@@ -71,8 +64,6 @@ readAttr();
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   b.addEventListener('click', function () { set(!h.classList.contains('nav-open')); });
-  // Close on the way out. Same-origin navigations can keep the old DOM painted for a beat,
-  // and an open menu sitting over the incoming page reads as a rendering bug.
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
