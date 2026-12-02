@@ -1039,6 +1039,11 @@ section:has(> .sec-photo),
 .sec-photo { width: 42%; max-width: 15rem; margin: .3rem 0 1rem 1.25rem; }
 /* A photo whose slide has to stay readable (2026-10-30) runs the full width of the copy. */
 .sec-photo.sec-photo-wide { float: none; width: 100%; max-width: none; margin: .5rem 0 1.25rem; }
+/* Phones (2026-12-02, Eric: "a clean comic book style"): beside a 42% photo the copy ran in a ~180px ribbon, so on a
+   phone a section photo is its own framed panel, centred above the text it sits with. */
+@media (max-width: 47.99rem) {
+  .sec-photo { float: none; width: 100%; max-width: 18rem; margin: .25rem auto 1.25rem; }
+}
 @media (min-width: 48rem) {
   .hero-photo { width: 12rem; margin-left: 2rem; }
 }
