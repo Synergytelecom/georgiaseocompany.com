@@ -41,7 +41,13 @@ readAttr();
 <section class="hero"><h1>Dalton SEO Agency for Whitfield County Businesses</h1><p class="lead">Dalton SEO has nothing to do with carpet. The town's reputation does not rank a plumber, an HVAC company or a law office, so we build around the searches your own customers run.</p><a class="cta" href="#audit">Get a free visibility audit</a><img class="mascot-hero" src="/assets/img/mascot/pose-magnifier.webp" alt="" aria-hidden="true" width="297" height="340"></section>
 <section><h2>Does Being the Carpet Capital Change How Search Works Here?</h2><p>Dalton has carried the nickname Carpet Capital of the World for a long time, and the reputation is earned. What it can't do is rank the ordinary service businesses in town that have nothing to do with flooring: the roofer, the dentist, the HVAC company, the law office.</p>
 <p>Google weighs one business's own profile and reviews against its local competitors when it decides who shows up for somebody in Dalton searching for an SEO company. Whitfield County's manufacturing history plays no part in it.</p>
-<p>It cuts the other way too. A Dalton business that does sell flooring is competing inside the one industry this whole town is known for. A Dalton dentist or roofer is competing against a handful of local names and a top spot nobody has locked down. Same town, two different search problems.</p></section>
+<p>It cuts the other way too. A Dalton business that does sell flooring is competing inside the one industry this whole town is known for. A Dalton dentist or roofer is competing against a handful of local names and a top spot nobody has locked down. Same town, two different search problems.</p></section><section class="proofband"><div class="pb-reviews" data-gbp-reviews data-worker="https://vbw-reviews.synergycloud.workers.dev/reviews" data-place="ChIJOac_8Q-liogRKA6cZGo8UOI" hidden>
+<p class="pb-kicker" role="heading" aria-level="2">What clients say on Google</p>
+<div class="rev-track" role="group" aria-roledescription="carousel" aria-label="Google reviews" tabindex="0"></div>
+<div class="rev-ctrl"><button type="button" class="rev-btn" data-rev-prev aria-label="Previous review">&#8249;</button><button type="button" class="rev-btn rev-pause" data-rev-pause>Pause</button><button type="button" class="rev-btn" data-rev-next aria-label="Next review">&#8250;</button></div>
+<p class="rev-source">Reviews from Google. <a href="https://www.google.com/maps/search/?api=1&amp;query=Georgia%20SEO%20Company&amp;query_place_id=ChIJOac_8Q-liogRKA6cZGo8UOI">Read all <span class="gbp-count">18</span> on our Business Profile</a></p>
+<template data-rev-template><figure class="rev-card" role="group" aria-roledescription="slide"><p class="rev-stars" role="img"></p><blockquote></blockquote><figcaption><span class="who"></span> <span class="src"></span></figcaption></figure></template>
+</div></section>
 <section><h2>Whitfield County SEO, Up the Valley</h2><p>Dalton is big enough that a business can do well inside the city and still miss the rest of Whitfield County. Tunnel Hill sits northwest of town, Varnell is north up toward the state line, and the searches coming out of both are ranked partly on how far the searcher happens to be from you.</p>
 <p>That distance is the part owners underestimate. Two businesses with the same category, the same review count and an equally good site will trade places depending on which end of the county the phone is standing at, and the only lever you hold is whether your service area honestly reaches that end.</p>
 <p>So the profile gets set from your real coverage, and the pages say the town names out loud. A homeowner in Varnell searching on a phone is looking for a business that says Varnell, not one that says northwest Georgia and leaves them guessing. Where a town sits in the next county over, Murray or Catoosa or Gordon, it goes on the list only if you truly work it.</p>
@@ -259,6 +265,76 @@ readAttr();
   new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { bar.classList.toggle('is-hidden', e.isIntersecting); });
   }).observe(form);
+})();
+</script><script>
+(function () {
+  var box = document.querySelector('[data-gbp-reviews]');
+  if (!box || !window.fetch) return;
+  fetch(box.getAttribute('data-worker') + '?place=' + encodeURIComponent(box.getAttribute('data-place')))
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d) return;
+      if (d.rating >= 1 && d.rating <= 5 && Number.isInteger(d.total) && d.total >= 1) {
+        document.querySelectorAll('.gbp-rating').forEach(function (n) { n.textContent = Number(d.rating).toFixed(1); });
+        document.querySelectorAll('.gbp-count').forEach(function (n) { n.textContent = String(d.total); });
+        document.querySelectorAll('.hr-stars').forEach(function (n) { n.textContent = '★★★★★'.slice(0, Math.round(d.rating)); });
+      }
+      var list = (Array.isArray(d.reviews) ? d.reviews : []).filter(function (v) {
+        return v && v.text && v.author && v.rating >= 1 && v.rating <= 5;
+      });
+      if (list.length) cards(list);
+    })
+    .catch(function () { /* keep the build-time figures; the carousel stays hidden */ });
+
+  function cards(list) {
+    var tpl = box.querySelector('template[data-rev-template]');
+    var track = box.querySelector('.rev-track');
+    if (!tpl || !track) return;
+    list.forEach(function (v, i) {
+      var card = tpl.content.firstElementChild.cloneNode(true);
+      var n = Math.round(v.rating);
+      var stars = card.querySelector('.rev-stars');
+      stars.textContent = '★★★★★'.slice(0, n);
+      stars.setAttribute('aria-label', n + ' out of 5 stars');
+      card.querySelector('blockquote').textContent = v.text;
+      var who = card.querySelector('.who');
+      if (String(v.profile || '').indexOf('https://') === 0) {
+        var a = document.createElement('a');
+        a.href = v.profile;
+        a.rel = 'nofollow noopener';
+        a.target = '_blank';
+        a.textContent = v.author;
+        who.appendChild(a);
+      } else who.textContent = v.author;
+      card.querySelector('.src').textContent = v.when ? 'Google review, ' + v.when : 'Google review';
+      card.setAttribute('aria-label', (i + 1) + ' of ' + list.length);
+      track.appendChild(card);
+    });
+    box.hidden = false;
+    rotate(track, list.length);
+  }
+
+  function rotate(track, count) {
+    var ctrl = box.querySelector('.rev-ctrl');
+    if (count < 2) { ctrl.hidden = true; return; }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pause = box.querySelector('[data-rev-pause]');
+    var stopped = false, hover = false, focus = false;
+    function at() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function go(i) { track.scrollTo({ left: ((i + count) % count) * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); }
+    function stop() { stopped = true; pause.textContent = 'Play'; }
+    function play() { stopped = false; pause.textContent = 'Pause'; }
+    box.querySelector('[data-rev-prev]').addEventListener('click', function () { stop(); go(at() - 1); });
+    box.querySelector('[data-rev-next]').addEventListener('click', function () { stop(); go(at() + 1); });
+    pause.addEventListener('click', function () { if (stopped) play(); else stop(); });
+    track.addEventListener('touchstart', stop, { passive: true });
+    track.addEventListener('mouseenter', function () { hover = true; });
+    track.addEventListener('mouseleave', function () { hover = false; });
+    track.addEventListener('focusin', function () { focus = true; });
+    track.addEventListener('focusout', function () { focus = false; });
+    if (reduce) stop();
+    setInterval(function () { if (!stopped && !hover && !focus && !document.hidden) go(at() + 1); }, 7000);
+  }
 })();
 </script>
 <script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_7ccd167012674229861156bcfc12431b"></script>

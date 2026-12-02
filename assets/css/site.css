@@ -1403,8 +1403,12 @@ section.callcal { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 /* minmax(0, 1fr), not the implicit auto column: the carousel's cards are 100% wide flex items, and an auto column
    sized them to their one-line text, which pushed a phone screen sideways. */
 .proofband { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+/* The town webpages carry the reviews alone (2026-12-02). Until the worker answers the carousel is hidden, and a band
+   with nothing showing would be an empty framed panel, so it takes no room at all. */
+.proofband:not(:has(> :not([hidden]))) { display: none; }
 @media (min-width: 48rem) {
-  .proofband:has(> .pb-reviews:not([hidden])) {
+  /* Two columns only beside a second block (the homepage's client result); reviews alone stay on the reading column. */
+  .proofband:has(> .pb-reviews:not([hidden])):has(> :nth-child(2)) {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     align-items: start;
     padding-left: max(1.25rem, calc((100% - 62rem) / 2));
