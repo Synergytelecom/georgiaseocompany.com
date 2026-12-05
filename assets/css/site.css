@@ -480,6 +480,11 @@ figure.diagram figcaption {
   color: #5a6a61;
   text-align: center;
 }
+/* The monthly loop is four boxes in one row: on a phone its labels shrink to about 9px, so it shows from 36rem up only
+   (2026-12-03, the homepage lookover). The copy around it names the same four steps. */
+@media (max-width: 35.99rem) {
+  figure.diagram.diagram-loop { display: none; }
+}
 
 /* In-flow flyby divider: the hero streaking across a section break, all widths. */
 img.flyby {
@@ -1005,19 +1010,23 @@ section.closing .leadform .cta:active { box-shadow: 2px 2px 0 var(--ink); }
 .keys .vs-grid figure.kp { margin: 0; }
 
 /* ------------------------------------------------------------------ section art
-   A section carrying `art` puts a VS matchup panel beside its copy, alternating side
-   by section index (even = right, odd = left). These panels are 1200x670 two-character
-   scenes: they need real width to read, so below 64rem they stop being a side column
-   and sit full-width under the heading instead of shrinking into mush. Decorative by
+   A section carrying `art` shows its VS matchup panel (a 1200x670 two-character scene) as a
+   framed panel under the heading, the full width of the reading column, at every screen size.
+   Until 2026-12-03 it sat beside the copy from 64rem up, which moved that section's text to a
+   different left edge from every section without art (Eric: "odd placements"). Decorative by
    intent (empty alt, aria-hidden) because the copy carries every fact. */
 section.art .sec-art {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  /* The VS scenes are wide (1200x670) and fill the column under this cap; the square drawings of Eric on /about/ would
+     run 42rem tall at full width, so the cap holds them to a centred panel instead. */
+  max-height: 24rem;
   border: var(--frame);
   box-shadow: var(--pop);
   background: #fff;
-  margin: 1.1rem 0 0.4rem;
+  margin: .5rem auto 1.25rem;
 }
 /* Real photos (SEO-FIXES T8, 2026-10-29). Unlike the art these are content and carry a real
    alt. They wear the art panels' frame and offset shadow so they read as part of the page.
@@ -1051,29 +1060,6 @@ section:has(> .sec-photo),
   .hero-photo { width: 16rem; margin-right: 1rem; }
 }
 @media (min-width: 64rem) {
-  /* Sections are normally padded so their content sits on the --col (42rem) reading measure,
-     which leaves ~24rem of dead white inside the 72rem shell. Art sections spend exactly that
-     dead space on the panel: the prose keeps its full measure, the art takes the margin. */
-  section.art {
-    display: grid;
-    grid-template-columns: minmax(0, var(--col)) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    column-gap: 2.5rem;
-    align-items: start;
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
-  }
-  section.art > h2 { grid-column: 1; grid-row: 1; }
-  section.art .sec-body { grid-column: 1; grid-row: 2; min-width: 0; }
-  section.art .sec-art { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin: 0; }
-  /* Odd sections flip: art on the left, heading and copy on the right. */
-  section.art-left { grid-template-columns: minmax(0, 1fr) minmax(0, var(--col)); }
-  section.art-left > h2,
-  section.art-left .sec-body { grid-column: 2; }
-  section.art-left .sec-art { grid-column: 1; }
-  /* The roaming flyby mascot would collide with a side column, so art sections drop it. */
-  section.art img.flyby { display: none; }
-
   /* ---------------------------------------------------------- list panels use their width
      Prose belongs on the 42rem measure. Link lists do not: the related mesh and the FAQ were
      stacking in a narrow ribbon with roughly 30rem of empty panel beside them, which read as
@@ -1450,6 +1436,63 @@ section.callcal { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 .rev-source { margin: 0; font-size: .9rem; }
 .pb-result .rb-tiles { margin: .2rem 0 .7rem; }
 .pb-more { margin: .6rem 0 0; font-size: .9rem; }
+
+/* Homepage hero, proof first (2026-12-03, Eric: "an intro to our company at the top showing some type of proof/results";
+   option A). The copy column carries the rating, h1, intro, three scoreboard tiles from the results board and two
+   buttons; from 62rem a comic panel with the client's climb as its caption takes the right-hand column, where the
+   audit form stood. On a phone the panel follows the buttons. */
+.hero-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 0 0 1.35rem; }
+.hero-tiles .rb-tile { background: var(--bg); padding: .75rem .45rem; }
+.hero-tiles .rb-lab { text-wrap: balance; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: .9rem 1rem; margin: 0; }
+.cta.cta-alt { background: var(--bg); }
+.hero-figure { margin: 2rem 0 0; }
+.hero-figure img { display: block; width: 100%; height: auto; border: var(--frame); box-shadow: var(--pop); background: #fff; }
+.hero-figure figcaption { margin-top: .8rem; font-size: .98rem; line-height: 1.5; }
+@media (max-width: 47.99rem) {
+  .hero-tiles { gap: .45rem; }
+  .hero-tiles .rb-num { font-size: 1.85rem; }
+  .hero-tiles .rb-lab { font-size: .76rem; }
+}
+@media (min-width: 62rem) {
+  section.hero:has(> .hero-figure) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+    column-gap: 3rem;
+    align-items: start;
+    padding-left: max(1.25rem, calc((100% - 62rem) / 2));
+    padding-right: max(1.25rem, calc((100% - 62rem) / 2));
+  }
+  section.hero:has(> .hero-figure) > :not(.hero-figure) { grid-column: 1; }
+  section.hero:has(> .hero-figure) > .hero-figure { grid-column: 2; grid-row: 1 / span 5; align-self: center; margin: 0; }
+}
+
+/* The audit band (2026-12-03): the homepage's form in its own panel under the hero, with what the audit covers and the
+   Google review carousel beside it (above it on a phone). Same halftone wash as the hero, so it reads as the panel where
+   you act; the review card turns white so it does not melt into the wash. */
+main > section.auditband {
+  background:
+    radial-gradient(circle, rgba(228, 0, 43, .09) 1.6px, transparent 1.6px) 0 0 / 17px 17px,
+    var(--wash);
+}
+.auditband .ab-copy > :last-child { margin-bottom: 0; }
+.auditband > .pb-reviews { margin: 1.75rem 0 0; }
+.auditband .rev-track { background: var(--bg); }
+.auditband > .leadform { margin: 1.75rem 0 0; }
+@media (min-width: 62rem) {
+  main > section.auditband {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem);
+    grid-template-rows: auto 1fr;
+    column-gap: 3rem;
+    align-items: start;
+    padding-left: max(1.25rem, calc((100% - 62rem) / 2));
+    padding-right: max(1.25rem, calc((100% - 62rem) / 2));
+  }
+  .auditband > .ab-copy { grid-column: 1; grid-row: 1; }
+  .auditband > .pb-reviews { grid-column: 1; grid-row: 2; }
+  .auditband > .leadform { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
 
 /* Plans and pricing (/pricing/, 2026-11-20): the web twin of the printed pricing flyer
    (~/gsc-print/pricing-flyer-2026-11). Every rule is scoped to the hero tag or to one of the four
