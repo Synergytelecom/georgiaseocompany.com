@@ -556,56 +556,92 @@ section.closing .smallprint { color: #a9a294; }
    sections on /proof/junk-n-your-trunk/ carry, so this whole block (including its keyframes,
    which are only ever referenced from inside the scope) reaches exactly one page.
 
-   Panels are inline SVGs that scale to whatever column they are given, so the layout decisions
-   here are just how wide the strip gets, how many panels sit in a row, and which ones break the
-   grid. Body copy on this site is capped at --col (42rem). A comic read at 42rem puts two
-   panels per row at ~330px each, which is under the width the caption lettering needs, so from
-   62rem up the strip breaks out of the reading column to the full 72rem shell and runs two up.
-   The breakout is the margin-left:50% + translateX(-50%) pair: 50% of the content box lands the
-   left edge on the page's centre line, and the transform pulls it back by half its own width,
-   so the strip stays centred on the same axis as the prose at any viewport width. */
-.fn .comic-title { margin: 0 0 1.25rem; }
-.fn .comic-title svg { width: 100%; height: auto; }
+   Panels are Higgsfield art (2026-12-08) in the same frame the /story/ comic uses: ink border,
+   hard offset shadow, and the panel's words as real text on a cream strip under the picture.
+   The layout decisions here are how wide the strip gets, how many panels sit in a row, and
+   which ones break the grid. Body copy on this site is capped at --col (42rem). A comic read at
+   42rem puts two panels per row at ~330px each, too small to read the art, so from 62rem up the
+   strip breaks out of the reading column to the full 72rem shell and runs two up. The breakout
+   is the margin-left:50% + translateX(-50%) pair: 50% of the content box lands the left edge on
+   the page's centre line, and the transform pulls it back by half its own width, so the strip
+   stays centred on the same axis as the prose at any viewport width. */
+.fn .comic-title { margin: 0 0 1.5rem; }
+.fn .comic-title img { display: block; width: 100%; height: auto; border: var(--frame); box-shadow: var(--pop); background: #fff; }
 .fn .comic-strip { display: grid; gap: 1.75rem; margin: 1.5rem 0 0; }
-.fn figure.panel { margin: 0; }
-.fn figure.panel svg {
+/* A column flex box, so the caption strips of two panels side by side end on the same line
+   however long each one's words run. */
+.fn figure.panel {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: var(--frame);
+  box-shadow: var(--pop);
+  background: #fff;
+}
+.fn figure.panel img { display: block; width: 100%; height: auto; }
+/* The loop (comic.mjs loopScript) sits exactly over the still and fades in once it is playing. */
+.fn figure.panel .art { position: relative; }
+.fn figure.panel .art video {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  display: block;
-  /* SVG text carries no font-family of its own, exactly like the diagrams, so the lettering
-     inherits DM Sans at heavy weight rather than each panel hardcoding a stack. */
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .5s ease;
 }
-.fn figure.panel svg text { font-family: var(--font-head); }
-/* Dutch tilt on the tension beats. The paired scale keeps the rotated corners inside the grid
-   cell instead of clipping against the next panel. */
-.fn figure.panel.tilt-a svg { transform: rotate(-1.9deg) scale(.975); }
-.fn figure.panel.tilt-b svg { transform: rotate(1.5deg) scale(.978); }
-.fn figure.panel.tilt-c svg { transform: rotate(1deg) scale(.985); }
+.fn figure.panel .art video.on { opacity: 1; }
+/* Two columns: the number tab hangs in the first, and the stat, caption and balloon stack in
+   the second, so a panel that opens on a balloon or a stat never leaves the tab alone on a line. */
 .fn figure.panel figcaption {
-  margin-top: .7rem;
-  font-size: .92rem;
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: .6rem;
+  align-content: start;
+  border-top: 3px solid var(--ink);
+  background: var(--wash);
+  padding: .7rem 1rem .85rem;
+  font-size: .95rem;
   line-height: 1.5;
-  color: #3c4a43;
+  color: var(--ink);
 }
-/* The panel number is a marker, not a word in the sentence: it hangs at the same 1.15rem step
-   every other hanging element on the site uses. */
+.fn figure.panel figcaption > :not(.pn) { grid-column: 2; }
+/* The panel number is a marker, not a word in the sentence: a small yellow tab at the start. */
 .fn figure.panel figcaption .pn {
-  display: inline-block;
-  min-width: 1.5rem;
-  font-family: var(--font-head);
-  font-weight: 700;
-  color: var(--accent);
+  grid-row: 1 / span 3;
+  align-self: start;
+  min-width: 1.6rem;
+  padding: 0 .3rem;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-align: center;
+  line-height: 1.35;
 }
 .fn figure.panel figcaption .stat {
   display: block;
-  margin: 0 0 .25rem 1.5rem;
-  font-family: var(--font-head);
-  font-weight: 700;
+  margin: 0 0 .15rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  letter-spacing: .03em;
   color: var(--primary);
 }
-.fn figure.panel figcaption .say { display: block; margin: .25rem 0 0 1.5rem; font-style: italic; }
-/* Panel 5 carries dialogue and no caption, so its quote stays on the number's line. */
-.fn figure.panel figcaption .say.lead { display: inline; margin: 0; }
+/* Dialogue is a balloon, as on /story/: the speaker's name leads in display type. */
+.fn figure.panel figcaption .say {
+  display: block;
+  margin: 0;
+  padding: .4rem .9rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 2px 2px 0 rgba(11, 11, 11, .18);
+}
+.fn figure.panel figcaption .cap + .say { margin-top: .55rem; }
+.fn figure.panel figcaption .say b { font-family: var(--font-display); font-weight: 400; letter-spacing: .04em; color: var(--primary); }
 .smallprint { font-size: .85rem; color: #5a6a61; }
 
 @media (min-width: 62rem) {
@@ -628,22 +664,6 @@ section.closing .smallprint { color: #a9a294; }
    because without a view() timeline the same declaration would run once on the document
    timeline and could leave a panel stuck at its opening frame. */
 @media (prefers-reduced-motion: no-preference) {
-  /* the cape still catching up with the landing */
-  .fn .fn-cape {
-    transform-box: fill-box;
-    transform-origin: 8% 92%;
-    animation: fnCape 3.6s ease-in-out infinite alternate;
-  }
-  @keyframes fnCape {
-    from { transform: rotate(-1.8deg) translate(0, 0); }
-    to { transform: rotate(2.4deg) translate(-3px, -5px); }
-  }
-  /* the splash action lines breathing */
-  .fn .fn-shimmer { animation: fnShimmer 7s ease-in-out infinite; }
-  @keyframes fnShimmer {
-    0%, 100% { opacity: .45; }
-    50% { opacity: 1; }
-  }
   @supports (animation-timeline: view()) {
     .fn figure.panel {
       animation: fnRise linear both;
