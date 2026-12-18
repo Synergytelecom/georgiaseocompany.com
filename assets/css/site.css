@@ -932,6 +932,17 @@ thead th {
 .lf-status { margin: .8rem 0 0; font-weight: 600; min-height: 1.2em; }
 .lf-status.is-good { color: #1c7a3d; }
 .lf-status.is-bad { color: var(--primary); }
+/* The two text boxes (A2P 10DLC, 2026-12-18): optional, unticked, one per kind of text, with the shared
+   carrier fine print under both and above the button. The box sits beside its words on every width, a
+   real 20 px target, and the whole label toggles it. */
+.lf-texts { margin: .2rem 0 1rem; }
+.lf-check { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: start; margin-bottom: .7rem; font-size: .92rem; line-height: 1.45; cursor: pointer; }
+.lf-check input { width: 1.25rem; height: 1.25rem; margin: .1rem 0 0; accent-color: var(--primary); cursor: pointer; }
+.lf-check input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.lf-check strong { font-family: var(--font-head); }
+.lf-textterms { margin: .15rem 0 0; }
+/* The phone-or-email line under the button sat against the button's offset shadow. */
+.leadform .lf-consent { margin-top: .8rem; }
 
 /* The audit form inside the ink closing band (2026-10-07: every page but home, /contact/, /seo-audit/
    and /privacy/). The panel stays cream, so it resets what the band sets for its own copy: ink text,
