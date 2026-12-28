@@ -1703,3 +1703,71 @@ main > section.pricing-promise {
   border-radius: 999px;
 }
 .pricing-starter .addon { margin: 0; padding-top: .9rem; font-size: .92rem; border-top: 2px dashed var(--rule); }
+
+/* Websites We've Built (/web-design/, 2026-12-28). Five client homepages, each on a computer and on a phone, standing on
+   one yellow Ben-Day field, with the name and what the website does on a cream strip: the comic panel's own parts (ink
+   frame, hard shadow, cream caption), so it reads as this website and the pictures do the talking. The heading and the
+   lead-in stay on the reading column; from 62rem the gallery alone breaks out past it, the way .fn .comic-strip does. */
+.built-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+/* The sitewide list rhythm (section:not(.related) li + li) would drop every card after the first. */
+main section .built-list li + li { margin-top: 0; }
+.built-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: var(--frame);
+  box-shadow: var(--pop);
+  background: var(--wash);
+}
+/* The two columns carry the two pictures' shapes (960x600 and 280x606), so both stand exactly as tall as each other. */
+.built-shot {
+  display: grid;
+  grid-template-columns: 1.6fr .462fr;
+  align-items: center;
+  gap: .8rem;
+  padding: 1rem;
+  border-bottom: 3px solid var(--ink);
+  background:
+    radial-gradient(circle, rgba(11, 11, 11, .2) 1.5px, transparent 1.6px) 0 0 / 11px 11px,
+    var(--accent);
+}
+/* The frame is a shadow, not a border, so it takes no width and the heights still match. */
+.built-shot img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 2px var(--ink), 4px 4px 0 2px var(--ink); }
+.built-shot img + img { border-radius: .4rem; }
+.built-cap { flex: 1; padding: .9rem 1.1rem 1.05rem; }
+.built-cap h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.65rem;
+  letter-spacing: .03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.built-cap p { margin: .5rem 0 0; font-size: .98rem; line-height: 1.5; text-wrap: pretty; }
+.built-cap .built-what { margin-top: .15rem; font-family: var(--font-head); font-weight: 700; line-height: 1.35; }
+.built-link a { font-family: var(--font-head); font-weight: 700; overflow-wrap: anywhere; }
+/* The whole card is the link, picture included. */
+.built-link a::after { content: ''; position: absolute; inset: 0; }
+.built-link a:focus-visible { outline: none; }
+.built-link a:focus-visible::after { outline: 3px solid var(--primary); outline-offset: 5px; }
+.built-card:hover .built-link a { text-decoration-thickness: 3px; }
+.built-newtab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 44rem) and (max-width: 61.99rem) {
+  .built-card { flex-direction: row; }
+  .built-shot { flex: 0 0 60%; border-bottom: 0; border-right: 3px solid var(--ink); }
+}
+@media (min-width: 62rem) {
+  .built-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+    width: min(100vw - 5rem, 62rem);
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+  .built-lead { grid-column: 1 / -1; flex-direction: row; }
+  .built-lead .built-shot { flex: 0 0 66%; padding: 1.5rem; gap: 1.1rem; border-bottom: 0; border-right: 3px solid var(--ink); }
+  .built-lead .built-cap { align-self: center; padding: 1.5rem 1.75rem; }
+  .built-lead .built-cap h3 { font-size: 2.4rem; }
+  .built-lead .built-cap p { font-size: 1.05rem; }
+}
