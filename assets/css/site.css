@@ -1079,6 +1079,20 @@ section:has(> .sec-photo),
 .sec-photo { width: 42%; max-width: 15rem; margin: .3rem 0 1rem 1.25rem; }
 /* A photo whose slide has to stay readable (2026-10-30) runs the full width of the copy. */
 .sec-photo.sec-photo-wide { float: none; width: 100%; max-width: none; margin: .5rem 0 1.25rem; }
+/* Heat map in a guide (2026-12-31): the real reading, framed like the photos, with its color key above it. */
+.rankmap { margin: 1.25rem 0; border: var(--frame); box-shadow: var(--pop); background: #fff; }
+.rankmap img { display: block; width: 100%; height: auto; }
+.rankmap-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: 0; padding: .7rem .9rem; font-size: .95rem; }
+.rankmap-key span { white-space: nowrap; }
+.rankmap-key i { display: inline-block; width: .9rem; height: .9rem; margin-right: .4rem; border-radius: 50%; vertical-align: -.1em; }
+.rankmap-key .k1 { background: #0AAC23; }
+.rankmap-key .k2 { background: #FBB315; }
+.rankmap-key .k3 { background: #F18A59; }
+.rankmap-key .k4 { background: #E2483F; }
+.rankmap-key .k5 { box-shadow: inset 0 0 0 3px #0B0B0B; }
+.rankmap figcaption { padding: .7rem .9rem .8rem; font-size: .95rem; }
+.guide-nums table + p { margin-top: 1.1rem; }
+.guide-nums table :is(th, td):last-child { padding-right: .6rem; }
 /* Phones (2026-12-02, Eric: "a clean comic book style"): beside a 42% photo the copy ran in a ~180px ribbon, so on a
    phone a section photo is its own framed panel, centred above the text it sits with. */
 @media (max-width: 47.99rem) {
